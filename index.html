@@ -5,10 +5,25 @@
 <title>Ankara Üniversitesi · Müze Sanal Turu</title>
 <link rel="stylesheet" href="vendor/pannellum.css"><link rel="stylesheet" href="tour.css"><link rel="stylesheet" href="map3d.css"><link rel="stylesheet" href="model-viewer.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
-<script defer src="vendor/pannellum.js"></script><script type="module" src="tour.js"></script>
+<script defer src="vendor/pannellum.js"></script><script defer src="tour-metrics.js"></script><script type="module" src="tour.js?v=ga1"></script>
+<style>
+#usageChoice{position:fixed;z-index:10000;top:88px;right:16px;width:min(380px,calc(100% - 32px));max-height:calc(100dvh - 106px);overflow:auto;padding:20px;border:1px solid #dce2ee;border-radius:16px;box-shadow:0 10px 44px #10254733;background:white;color:#162c4f;font-size:14px;line-height:1.5}
+#usageChoice h2{margin:0;font-size:17px}
+#usageChoice p{margin:8px 0 14px}
+#usageChoice div{display:flex;gap:10px}
+#usageChoice button{flex:1;font-weight:600;color:#23447d;background:#f0f4fb;border-color:#cbd6e9}
+#usageChoice button:hover{background:#dfe9fa}
+#usageSettings{font-size:12px;color:#23447d;line-height:1.25}
+#usageChoice[hidden],#usageSettings[hidden]{display:none}
+</style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="index.html"><img src="images/kurumsal-logo.png" alt="Ankara Üniversitesi"><span>ANKARA ÜNİVERSİTESİ<small>Müze · 360° sanal tur</small></span></a><div class="header-actions"></div></header>
+<header class="topbar"><a class="brand" href="index.html"><img src="images/kurumsal-logo.png" alt="Ankara Üniversitesi"><span>ANKARA ÜNİVERSİTESİ<small>Müze · 360° sanal tur</small></span></a><div class="header-actions"><button id="usageSettings" hidden aria-controls="usageChoice" aria-expanded="false">Çerez tercihleri</button></div></header>
+<section id="usageChoice" hidden aria-labelledby="usageTitle">
+<h2 id="usageTitle">Ziyaret istatistikleri</h2>
+<p>Ziyaretçi sayısını ve hangi salonlarla içeriklerin ilgi gördüğünü ölçmek için Google Analytics çerezlerine izin verir misiniz? İzin verirseniz kullanım verileri Google’a gönderilir. Reddetseniz de turu gezebilir, tercihinizi daha sonra değiştirebilirsiniz.</p>
+<div><button id="usageNo">Reddet</button><button id="usageYes">İzin ver</button></div>
+</section>
 <div class="workspace" id="tourWorkspace">
 <aside class="scenes-panel" id="scenesPanel"><div class="panel-title"><div><span class="eyebrow">TUR İÇERİĞİ</span><h1><span id="contentTitle">Sahneler</span> <span id="sceneCount" class="count"></span></h1></div></div><div class="content-tabs" role="tablist" aria-label="Tur içeriği"><button id="contentScenesTab" type="button" role="tab" aria-selected="true" aria-controls="sceneList" class="active">Sahneler</button><button id="contentMediaTab" type="button" role="tab" aria-selected="false" aria-controls="mediaList" tabindex="-1">Medyalar</button></div><label class="search-label"><span class="sr-only">Sahne ara</span><input id="search" type="search" placeholder="Sahnelerde ara…"></label><nav id="sceneList" role="tabpanel" aria-labelledby="contentScenesTab"></nav><div id="mediaList" role="tabpanel" aria-labelledby="contentMediaTab" hidden></div></aside>
 <main class="stage" id="stage"><div id="panorama" aria-label="360 derece panorama"></div><div class="stage-heading"><span class="eyebrow" id="modeLabel">SANAL TUR</span><h2 id="sceneHeading"></h2></div><div id="loading" role="status"><div class="loading-mark" aria-hidden="true"><span class="loading-orbit loading-orbit-outer"></span><span class="loading-orbit loading-orbit-inner"></span><img src="images/kurumsal-logo.png" alt=""></div><div class="loading-caption" aria-hidden="true">360° SANAL TUR</div><span id="loadingText">Sanal tur yükleniyor…</span><div class="loading-progress" aria-hidden="true"><span></span></div><button id="retry" hidden>Yeniden dene</button></div><div class="stage-bottom"><button id="toggleScenes" aria-label="İçerik menüsünü aç veya kapat">☰ İçerikler</button><span id="viewHint">Bakmak için sürükleyin · Yakınlaştırmak için kaydırın</span><div class="view-controls"><div class="map-control-group"><div class="logos"><img src="images/kurumsal-logo2.png" alt="Ankara Üniversitesi"><img src="images/kurumsal-logo3.png" alt="Müze logosu"></div><button id="openMap" title="3D müze haritası">◈ 3D Harita</button></div><button id="audioToggle" hidden>♫ Sesi oynat</button><button id="zoomOut" aria-label="Uzaklaştır">−</button><button id="zoomIn" aria-label="Yakınlaştır">+</button><button id="fullscreen" aria-label="Tam ekran">⛶</button></div></div></main>
