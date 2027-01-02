@@ -80,7 +80,7 @@ function mount(id = project.firstSceneId) {
   applyTheme(); startLoading();
   const scenes = Object.fromEntries(Object.entries(project.scenes).map(([sid,s]) => [sid, { ...s, hfov:s.hfov || 100, hotSpots:s.hotSpots.map(makePoint) }]));
   viewer = pannellum.viewer('panorama', { default:{ firstScene:id, autoLoad:true, sceneFadeDuration:450, showControls:false, escapeHTML:true }, scenes });
-  viewer.on('load', () => { clearTimeout(loadingTimer); $('loading').hidden = true; active = viewer.getScene(); renderSceneList(); fillScene(); updateAudio(); startMiniMap(); window.tourMetrics?.scene(active,scene().title); });
+  viewer.on('load', () => { clearTimeout(loadingTimer); $('loading').hidden = true; active = viewer.getScene(); renderSceneList(); fillScene(); updateAudio(); startMiniMap(); });
   viewer.on('scenechange', sid => { active = sid; startLoading(); renderSceneList(); fillScene(); $('audio').pause(); });
   viewer.on('error', text => loadingError(`Panorama açılamadı: ${text}`));
   renderSceneList(); fillScene();
@@ -130,7 +130,6 @@ function openContent(hs,origin) {
   imageViewer?.dispose(); imageViewer = null;
   if (hs.modelURL) {
     if ($('contentDialog').open) $('contentDialog').close();
-    window.tourMetrics?.event('model_open',hs.id);
     openModelContent(hs); return;
   }
   const mediaUrl = hs.videoURL || hs.URL;
@@ -138,11 +137,9 @@ function openContent(hs,origin) {
   if (spotifyEmbed && new URL(spotifyEmbed).hostname === 'open.spotify.com') {
     if ($('contentDialog').open) $('contentDialog').close();
     spotifyPlayer ||= new SpotifyPlayer($('stage'));
-    window.tourMetrics?.event('spotify_open',hs.id);
     spotifyPlayer.open({embed:spotifyEmbed,href:safeAsset(mediaUrl),title:hs.text || hs.description || 'Spotify sesli içerik',origin});
     return;
   }
-  window.tourMetrics?.event('content_open',hs.id);
   const body = $('contentBody'); body.replaceChildren(); delete $('contentDialog').dataset.media;
   if (pointKind(hs) === 'video') {
     const url = hs.videoURL || hs.URL; const embed = embedUrl(url);
@@ -214,7 +211,7 @@ async function startMiniMap() {
 async function openMap3D() {
   if (!project || mapOpening || !syncMapVisibility()) return;
   mapOpening = true;
-  try { const map = await ensureMuseumMap(); if (!syncMapVisibility()) { map.hide(); return; } await map.open(); window.tourMetrics?.event('map_open'); }
+  try { const map = await ensureMuseumMap(); if (!syncMapVisibility()) { map.hide(); return; } await map.open(); }
   finally { mapOpening = false; }
 }
 handle('openMap',openMap3D);
